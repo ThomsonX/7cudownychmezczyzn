@@ -1,0 +1,396 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+	background-color: #111827;
+	color: #e63946;
+	margin: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+#logo {
+    position: relative;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.tytul-logo {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.orbita {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: obrot 20s linear infinite;
+}
+
+.pozycja {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+               rotate(var(--kat))
+               translateY(-170px);
+}
+
+.zawodnik {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+
+    animation: przeciwny-obrot 20s linear infinite;
+}
+
+.pozycja img {
+    transform: rotate(calc(-1 * var(--kat)));
+}
+
+@keyframes obrot {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes przeciwny-obrot {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: -360deg;
+    }
+}
+
+
+#menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    background-color: #111827;
+    padding: 18px 12px;
+    border-top: 3px solid #e63946;
+    border-bottom: 3px solid #e63946;
+}
+
+#menu a {
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+
+    padding: 12px 16px;
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+#menu a:hover {
+    background-color: #e63946;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Automatyczna galeria */
+
+.galeria {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    max-width: 100%;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.galeria img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+
+    opacity: 0;
+    animation: zmiana-zdjec 8s infinite;
+}
+
+.galeria img:first-child {
+    animation-delay: 0s;
+}
+
+.galeria img:last-child {
+    animation-delay: 5s;
+}
+
+@keyframes zmiana-zdjec {
+    0% {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+
+p, h1, h2, h3 {
+    text-align: center;
+}
+
+ul {
+    display: inline-block;
+    text-align: left;
+    padding-left: 30px;
+	list-style-image: url("foto/pilka.png");
+	align-items: center;
+	font-size: 27px;
+}
+
+
+video, iframe {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 20px;
+    text-align: center;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+textarea {
+    max-width: 100%;
+}
+
+
+footer {
+    text-align: center;
+    padding: 25px;
+}
+
+main a {
+    color: #e63946;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    width: 90%;
+    margin: 30px auto;
+    border: 1px solid #e63946;
+}
+
+/* Responsywność */
+
+
+@media screen and (max-width: 1200px) {
+
+    #logo {
+        height: 360px;
+    }
+
+    .pozycja {
+        transform: translate(-50%, -50%)
+                   rotate(var(--kat))
+                   translateY(-135px);
+    }
+
+    #menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 15px;
+    }
+
+    #menu a {
+        text-align: center;
+        font-size: 14px;
+    }
+
+    main {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .galeria {
+        width: 280px;
+        height: 280px;
+    }
+
+    .zawodnik {
+        width: 65px;
+        height: 65px;
+    }
+
+    ul {
+        font-size: 16px;
+    }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    span {
+        display: none;
+    }
+
+    #logo {
+        height: 200px;
+        padding: 15px;
+    }
+
+    .orbita {
+        display: none;
+    }
+
+    .tytul-logo h1 {
+        font-size: 27px;
+    }
+
+    .tytul-logo h3 {
+        font-size: 16px;
+    }
+
+    #menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 12px;
+    }
+
+    #menu a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+
+    section {
+        width: 95%;
+        padding: 8px;
+        margin: 15px auto;
+    }
+
+    section h2 {
+        font-size: 21px;
+    }
+
+    section p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    .galeria {
+        width: 230px;
+        height: 230px;
+        max-width: 100%;
+    }    
+
+    ul, ol {
+        font-size: 23px;
+    }
+
+
+    table {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px 4px;
+    }
+
+
+    form {
+        width: 100%;
+        padding: 5px;
+    }
+
+    textarea {
+        width: 95%;
+    }
+
+
+    video, iframe {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+
+    footer {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+}
